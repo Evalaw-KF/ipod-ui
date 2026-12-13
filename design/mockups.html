@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPod 4G interface: design mockups v0.1</title>
+<style>
+:root{--bg:#f3f2ee;--ink:#1c1c1a;--muted:#6d6c67;--line:#dcdad3;--card:#fff;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:36px 32px 96px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:21px;letter-spacing:-.01em;margin:64px 0 6px}
+h3{font-size:15px;margin:0 0 2px}
+p{margin:0 0 10px}
+.lede{color:var(--muted);max-width:740px;font-size:16px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.controls{position:sticky;top:0;z-index:5;background:rgba(243,242,238,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.controls .inner{max-width:1120px;margin:0 auto;padding:10px 32px;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.ctl{display:flex;align-items:center;gap:7px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:4px 10px;font:inherit;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:#fff}
+.principles{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px 28px;margin-top:18px;padding:0;list-style:none}
+.principles li{border-top:1px solid var(--line);padding-top:12px}
+.principles b{display:block;margin-bottom:2px}
+.principles span{color:var(--muted);font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(510px,1fr));gap:36px 28px;margin-top:22px}
+figure{margin:0}
+figcaption{margin-top:18px;padding-left:2px}
+figcaption b{font-size:14.5px}
+figcaption span{display:block;color:var(--muted);font-size:13.5px;max-width:480px}
+.bezel{display:inline-block;padding:12px;background:#262724;border-radius:12px;box-shadow:inset 0 0 0 1px #3a3b37,0 10px 28px rgba(0,0,0,.16)}
+canvas.screen{display:block;image-rendering:pixelated;border-radius:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:18px}
+.choice{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.choice .pair figure .bezel{transform-origin:left top}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:var(--ink);color:#fff;margin-left:6px;vertical-align:2px}
+.tag.alt{background:#fff;color:var(--muted);border:1px solid var(--line)}
+/* prototype */
+.proto{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;margin-top:24px}
+.device{background:linear-gradient(#fdfdfb,#e9e8e3);border-radius:38px;padding:30px 30px 34px;box-shadow:0 1px 0 #fff inset,0 0 0 1px #d4d2ca,0 24px 50px rgba(0,0,0,.14);outline:none;display:flex;flex-direction:column;align-items:center;gap:30px}
+.device:focus-visible{box-shadow:0 0 0 1px #d4d2ca,0 0 0 4px rgba(28,28,26,.25),0 24px 50px rgba(0,0,0,.14)}
+#wheel{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#wheel .ring{fill:#f7f7f4;stroke:#d9d7d0;stroke-width:1}
+#wheel .center{fill:#efeee9;stroke:#d3d1c9;stroke-width:1;cursor:pointer}
+#wheel .lbl{fill:#a3a29c;font:600 11px -apple-system,Helvetica,Arial,sans-serif;letter-spacing:1.6px}
+#wheel .ic{fill:#a3a29c}
+.legend{flex:1;min-width:300px;max-width:470px}
+.keys{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+.keys td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.keys td:first-child{width:150px;color:var(--muted)}
+kbd{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+.try{padding-left:18px;margin:6px 0 0;color:var(--muted);font-size:14px}
+.try li{margin-bottom:4px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:28px 40px;align-items:start;margin-top:22px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.sw div{height:52px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.sw b{display:block;font-size:13px;margin-top:6px}
+.sw span{font-size:12.5px;color:var(--muted);display:block;line-height:1.4}
+table.metrics{border-collapse:collapse;font-size:14px;width:100%}
+table.metrics td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+table.metrics td:first-child{color:var(--muted);width:170px;padding-right:16px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px 28px;margin-top:16px}
+.notes div{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+.notes b{color:var(--ink);display:block;margin-bottom:2px}
+ol.decide{padding-left:20px;max-width:760px}
+ol.decide li{margin-bottom:8px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.spec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="controls"><div class="inner">
+  <div class="ctl">Display <span class="seg" data-opt="palette"><button data-v="lcd">LCD simulation</button><button data-v="pure">Pure greys</button></span></div>
+  <div class="ctl">Pixel grid <span class="seg" data-opt="grid"><button data-v="1">On</button><button data-v="0">Off</button></span></div>
+  <div class="ctl">Selection <span class="seg" data-opt="sel"><button data-v="invert">Inverted bar</button><button data-v="soft">Soft bar</button></span></div>
+  <div class="ctl">Now Playing <span class="seg" data-opt="npAlign"><button data-v="left">Left</button><button data-v="center">Centred</button></span></div>
+  <div class="ctl">Menu footer <span class="seg" data-opt="footer"><button data-v="0">Off</button><button data-v="1">On</button></span></div>
+  <div class="ctl">Motion <span class="seg" data-opt="motion"><button data-v="1">On</button><button data-v="0">Off</button></span></div>
+</div></div>
+
+<main>
+  <h1>iPod 4G interface: design mockups</h1>
+  <p class="lede">Version 0.1. Every screen here is drawn pixel by pixel at the real 160×128 resolution using only the four shades the 4G screen can show, then enlarged 3× without smoothing. What you see is exactly what the LCD would get. The text is set in a bitmap font made for this screen, which will later become the actual Rockbox font.</p>
+
+  <h2>Design direction</h2>
+  <p class="lede">The goal is to feel quiet and confident. There is one typeface, black on white, and a single strong selection bar. The structure comes from spacing rather than boxes and borders. Every screen uses the same grid, so moving between them never feels like a change of style.</p>
+  <ul class="principles">
+    <li><b>Contrast first</b><span>The 4G LCD is low-contrast, so anything you need to read is black on white. Dark grey is only for secondary information such as album names, values and times. Light grey is only for lines and tracks, never for text.</span></li>
+    <li><b>One typeface, two weights</b><span>A custom pixel font with an 8 px cap height and a 6 px x-height, drawn on the pixel grid in a Helvetica-like style. Bold is used only for screen titles and the song title on Now Playing.</span></li>
+    <li><b>A strict grid</b><span>The header is 18 px with a hairline under it. Rows are 18 px, so six rows always fit. Every left edge sits 8 px in, including the text on Now Playing.</span></li>
+    <li><b>One way to show focus</b><span>A full-width inverted bar marks the current row. It glides between rows, and when a title is too long only the selected row scrolls. Every other row ends with “…”.</span></li>
+    <li><b>Nothing extra</b><span>There are no icons in lists, no status clutter and no album art. The header shows only what matters right now: the play state (or the Hold lock), the screen title and the battery.</span></li>
+    <li><b>Short, purposeful motion</b><span>Screens slide in when you go deeper and slide back when you press Menu, taking 160 ms. Lists scroll smoothly. All of it can be switched off without changing the layout.</span></li>
+  </ul>
+
+  <h2 id="try">Try it</h2>
+  <p class="lede">This is a working prototype of the same design. Click the device, then use the keys, your trackpad or the wheel itself. Drag around the ring to scroll.</p>
+  <div class="proto">
+    <div class="device" id="device" tabindex="0" aria-label="iPod prototype. Use arrow keys, Enter, Escape and Space.">
+      <div class="bezel"><canvas id="pcv" class="screen"></canvas></div>
+      <svg id="wheel" viewBox="0 0 240 240" width="232" height="232" aria-hidden="true">
+        <circle cx="120" cy="120" r="118" class="ring"/>
+        <text x="120" y="34" text-anchor="middle" class="lbl">MENU</text>
+        <g class="ic"><rect x="27" y="114" width="2.5" height="12"/><path d="M38 114l-7 6 7 6zM46 114l-7 6 7 6z"/></g>
+        <g class="ic"><path d="M194 114l7 6-7 6zM202 114l7 6-7 6z"/><rect x="210.5" y="114" width="2.5" height="12"/></g>
+        <g class="ic"><path d="M107 201l9 6-9 6z"/><rect x="120" y="201" width="2.6" height="12"/><rect x="125" y="201" width="2.6" height="12"/></g>
+        <circle cx="120" cy="120" r="44" class="center" id="wcenter"/>
+      </svg>
+    </div>
+    <div class="legend">
+      <h3>Controls</h3>
+      <table class="keys">
+        <tr><td>Click wheel</td><td><kbd>↑</kbd> <kbd>↓</kbd>, a trackpad scroll over the device, or dragging around the ring</td></tr>
+        <tr><td>Select (centre)</td><td><kbd>Enter</kbd> or click the centre</td></tr>
+        <tr><td>Menu (back)</td><td><kbd>Esc</kbd> or <kbd>⌫</kbd></td></tr>
+        <tr><td>Play / Pause</td><td><kbd>Space</kbd></td></tr>
+        <tr><td>Previous / Next</td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><td>Hold switch</td><td><kbd>H</kbd></td></tr>
+      </table>
+      <h3>Things to try</h3>
+      <ul class="try">
+        <li>Go to Music › Artists and spin through the list. Watch the bar glide and the scrollbar move.</li>
+        <li>Open Radiohead › In Rainbows and rest on “Jigsaw Falling into Place”. After a moment the long title scrolls.</li>
+        <li>On Now Playing, turn the wheel to change the volume. Press Select to switch to scrubbing through the song, and press it again to switch back.</li>
+        <li>Change Settings › Repeat and see the icon appear on Now Playing.</li>
+        <li>Leave it alone for 10 seconds and the backlight turns off. The first press only wakes the screen and does nothing else.</li>
+        <li>Turn on Hold and press anything.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Screens</h2>
+  <p class="lede">These are still frames of each state. Long titles end in “…” here. On the device the selected row scrolls instead. The switches at the top change every screen on the page.</p>
+  <div class="gallery" id="gallery"></div>
+
+  <h2>Choices for you</h2>
+  <p class="lede">These are the three places where I think there are two good answers. The first option in each is what I recommend, and it's what the rest of the page uses unless you change the switches at the top.</p>
+  <div id="choices"></div>
+
+  <h2>Specification</h2>
+  <p class="lede">These are the rules the code will follow. They are written down now so that every screen built later matches.</p>
+  <div class="spec">
+    <div><div class="bezel"><canvas id="specimen" class="screen"></canvas></div>
+      <p class="small muted" style="margin-top:12px;max-width:480px">Font specimen and icon set at 160×128. The light grey line shows why light grey is never used for text.</p></div>
+    <div>
+      <div class="swatches" id="swatches"></div>
+      <table class="metrics">
+        <tr><td>Header</td><td>18 px tall, with a light-grey hairline at y=18. The title is bold and centred. The play state is at the left and the battery at the right.</td></tr>
+        <tr><td>List rows</td><td>18 px tall, six visible, with text 8 px from the left edge. Chevrons and values sit 8 px from the right edge.</td></tr>
+        <tr><td>Type</td><td>8 px caps, 6 px x-height, 2 px descenders and 1 px between letters. Bold is drawn by doubling each stroke one pixel to the right.</td></tr>
+        <tr><td>Selection</td><td>A full-width black bar with white text, which glides between rows (time constant ≈ 35 ms).</td></tr>
+        <tr><td>Scrollbar</td><td>Appears only when the list doesn't fit. It is a 3 px black thumb on a 1 px light-grey track at the right edge.</td></tr>
+        <tr><td>Long text</td><td>Rows that aren't selected end in “…”. The selected row waits 1.2 s, then scrolls at about 28 px/s.</td></tr>
+        <tr><td>Screen change</td><td>A horizontal push of 160 ms with ease-out. The header changes instantly and does not slide.</td></tr>
+        <tr><td>Now Playing</td><td>Shows the position in the queue, the title in bold, the artist, the album in grey, a 4 px progress bar and the elapsed and remaining time. The wheel changes the volume and Select switches to scrubbing.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>What a browser can't show</h2>
+  <div class="notes">
+    <div><b>The real LCD is softer</b>The 4G panel has less contrast than any monitor, and its two greys are closer together than shown here. The “LCD simulation” setting is only an estimate. That is why the design never relies on light grey for anything you have to read.</div>
+    <div><b>Motion has to earn its place</b>The gliding bar and the sliding screens need the LCD to redraw about 30 times a second. I'll measure this in the simulator and then on the iPod. If it isn't smooth there, the same layout works with motion switched off.</div>
+    <div><b>Font coverage</b>So far the font only has plain English letters. Accented letters are shown without accents for now. Before this goes on your iPod it needs é, ö, ñ and the rest. If your library has Japanese, Chinese, Korean or similar titles, tell me, because those need a fallback font.</div>
+    <div><b>Example data</b>The artists, songs, capacity and counts are placeholders. On the device they come from Rockbox's music database, which is built from your files' tags.</div>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* =========================================================================
+   Pixel font — cap height 8, x-height 6, descender 2. Rows 0–9, '#' = ink.
+   ========================================================================= */
+const RAW = [
+[' ','...'],
+['A','..#..|.#.#.|.#.#.|#...#|#...#|#####|#...#|#...#'],
+['B','####.|#...#|#...#|####.|#...#|#...#|#...#|####.'],
+['C','.###.|#...#|#....|#....|#....|#....|#...#|.###.'],
+['D','####.|#...#|#...#|#...#|#...#|#...#|#...#|####.'],
+['E','####|#...|#...|###.|#...|#...|#...|####'],
+['F','####|#...|#...|###.|#...|#...|#...|#...'],
+['G','.###.|#...#|#....|#....|#.###|#...#|#...#|.###.'],
+['H','#...#|#...#|#...#|#####|#...#|#...#|#...#|#...#'],
+['I','#|#|#|#|#|#|#|#'],
+['J','...#|...#|...#|...#|...#|...#|#..#|.##.'],
+['K','#...#|#..#.|#.#..|##...|##...|#.#..|#..#.|#...#'],
+['L','#...|#...|#...|#...|#...|#...|#...|####'],
+['M','#.....#|##...##|#.#.#.#|#..#..#|#.....#|#.....#|#.....#|#.....#'],
+['N','#...#|##..#|##..#|#.#.#|#.#.#|#..##|#..##|#...#'],
+['O','.###.|#...#|#...#|#...#|#...#|#...#|#...#|.###.'],
+['P','####.|#...#|#...#|#...#|####.|#....|#....|#....'],
+['Q','.###.|#...#|#...#|#...#|#...#|#.#.#|#..#.|.##.#'],
+['R','####.|#...#|#...#|#...#|####.|#.#..|#..#.|#...#'],
+['S','.###.|#...#|#....|.###.|....#|....#|#...#|.###.'],
+['T','#####|..#..|..#..|..#..|..#..|..#..|..#..|..#..'],
+['U','#...#|#...#|#...#|#...#|#...#|#...#|#...#|.###.'],
+['V','#...#|#...#|#...#|#...#|.#.#.|.#.#.|.#.#.|..#..'],
+['W','#.....#|#.....#|#.....#|#..#..#|#..#..#|#.#.#.#|##...##|#.....#'],
+['X','#...#|#...#|.#.#.|..#..|..#..|.#.#.|#...#|#...#'],
+['Y','#...#|#...#|.#.#.|..#..|..#..|..#..|..#..|..#..'],
+['Z','#####|....#|....#|...#.|..#..|.#...|#....|#####'],
+['a','||.###.|....#|.####|#...#|#...#|.####'],
+['b','#....|#....|####.|#...#|#...#|#...#|#...#|####.'],
+['c','||.###|#...|#...|#...|#...|.###'],
+['d','....#|....#|.####|#...#|#...#|#...#|#...#|.####'],
+['e','||.###.|#...#|#####|#....|#...#|.###.'],
+['f','.##|#..|###|#..|#..|#..|#..|#..'],
+['g','||.####|#...#|#...#|#...#|#...#|.####|....#|.###.'],
+['h','#....|#....|####.|#...#|#...#|#...#|#...#|#...#'],
+['i','#||#|#|#|#|#|#'],
+['j','.#||.#|.#|.#|.#|.#|.#|.#|#.'],
+['k','#...|#...|#..#|#.#.|##..|##..|#.#.|#..#'],
+['l','#|#|#|#|#|#|#|#'],
+['m','||###.##.|#..#..#|#..#..#|#..#..#|#..#..#|#..#..#'],
+['n','||####.|#...#|#...#|#...#|#...#|#...#'],
+['o','||.###.|#...#|#...#|#...#|#...#|.###.'],
+['p','||####.|#...#|#...#|#...#|#...#|####.|#....|#....'],
+['q','||.####|#...#|#...#|#...#|#...#|.####|....#|....#'],
+['r','||#.##|##..|#...|#...|#...|#...'],
+['s','||.###|#...|.##.|...#|...#|###.'],
+['t','|#..|###|#..|#..|#..|#..|.##'],
+['u','||#...#|#...#|#...#|#...#|#...#|.####'],
+['v','||#...#|#...#|#...#|.#.#.|.#.#.|..#..'],
+['w','||#.....#|#.....#|#..#..#|#..#..#|#.#.#.#|.#...#.'],
+['x','||#...#|.#.#.|..#..|..#..|.#.#.|#...#'],
+['y','||#...#|#...#|#...#|#...#|#...#|.####|....#|.###.'],
+['z','||#####|...#.|..#..|.#...|#....|#####'],
+['0','.###.|#...#|#...#|#...#|#...#|#...#|#...#|.###.'],
+['1','..#..|.##..|#.#..|..#..|..#..|..#..|..#..|..#..'],
+['2','.###.|#...#|....#|...#.|..#..|.#...|#....|#####'],
+['3','.###.|#...#|....#|..##.|....#|....#|#...#|.###.'],
+['4','...#.|..##.|.#.#.|#..#.|#####|...#.|...#.|...#.'],
+['5','#####|#....|#....|####.|....#|....#|#...#|.###.'],
+['6','.###.|#....|#....|####.|#...#|#...#|#...#|.###.'],
+['7','#####|....#|...#.|...#.|..#..|..#..|.#...|.#...'],
+['8','.###.|#...#|#...#|.###.|#...#|#...#|#...#|.###.'],
+['9','.###.|#...#|#...#|#...#|.####|....#|....#|.###.'],
+['.','|||||||#'],
+[',','|||||||.#|#.'],
+[':','||#|||#'],
+[';','||.#|||.#|#.'],
+['!','#|#|#|#|#|#||#'],
+['?','.###.|#...#|....#|...#.|..#..|..#..||..#..'],
+["'",'#|#'],
+['"','#.#|#.#'],
+['-','||||###'],
+['+','||..#..|..#..|#####|..#..|..#..'],
+['=','|||####||####'],
+['(','.#|#.|#.|#.|#.|#.|#.|#.|.#'],
+[')','#.|.#|.#|.#|.#|.#|.#|.#|#.'],
+['[','##|#.|#.|#.|#.|#.|#.|#.|##'],
+[']','##|.#|.#|.#|.#|.#|.#|.#|##'],
+['/','...#|...#|..#.|..#.|.#..|.#..|#...|#...'],
+['&','.##...|#..#..|#..#..|.##...|#.#..#|#..#.#|#...#.|.###.#'],
+['%','##..#|##..#|...#.|..#..|..#..|.#...|#..##|#..##'],
+['#','.#.#.|.#.#.|#####|.#.#.|.#.#.|#####|.#.#.|.#.#.'],
+['*','|..#..|#.#.#|.###.|#.#.#|..#..'],
+['_','|||||||||#####'],
+['<','|...#|..#.|.#..|#...|.#..|..#.|...#'],
+['>','|#...|.#..|..#.|...#|..#.|.#..|#...'],
+['…','|||||||#.#.#'],
+];
+const FONT = {};
+for (const [ch, s] of RAW) { const rows = s.split('|'); FONT[ch] = { w: Math.max(...rows.map(r => r.length)), rows }; }
+const MAP = { '‘':"'", '’':"'", '“':'"', '”':'"', '–':'-', '—':'-', '·':'-' };
+function glyph(ch) {
+  if (FONT[ch]) return FONT[ch];
+  if (MAP[ch]) return FONT[MAP[ch]];
+  const base = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return FONT[base] || FONT['?'];
+}
+function measure(s, b) { let w = 0; for (const ch of s) w += glyph(ch).w + 1 + (b ? 1 : 0); return w ? w - 1 : 0; }
+function fit(s, maxW, b) {
+  if (measure(s, b) <= maxW) return s;
+  let t = s;
+  while (t.length && measure(t.trimEnd() + '…', b) > maxW) t = t.slice(0, -1);
+  return t.trimEnd() + '…';
+}
+function wrap(s, maxW, b) {
+  const out = []; let line = '';
+  for (const w of s.split(' ')) { const t = line ? line + ' ' + w : w; if (measure(t, b) <= maxW || !line) line = t; else { out.push(line); line = w; } }
+  if (line) out.push(line); return out;
+}
+
+/* =========================================================================
+   Framebuffer — 2 bits per pixel: 0 white, 1 light grey, 2 dark grey, 3 black
+   ========================================================================= */
+const W = 160, H = 128;
+class FB {
+  constructor(w = W, h = H) { this.w = w; this.h = h; this.p = new Uint8Array(w * h); this.clips = [[0, 0, w, h]]; }
+  reset(c = 0) { this.p.fill(c); this.clips = [[0, 0, this.w, this.h]]; }
+  get clip() { return this.clips[this.clips.length - 1]; }
+  push(x, y, w, h) { const [a, b, c, d] = this.clip; const x0 = Math.max(a, x), y0 = Math.max(b, y), x1 = Math.min(a + c, x + w), y1 = Math.min(b + d, y + h); this.clips.push([x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0)]); }
+  pop() { this.clips.pop(); }
+  set(x, y, c) { const [a, b, cw, ch] = this.clip; if (x < a || y < b || x >= a + cw || y >= b + ch) return; this.p[y * this.w + x] = c; }
+  rect(x, y, w, h, c) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.set(x + i, y + j, c); }
+  rrect(x, y, w, h, c, r) { // pixel-rounded rectangle, r = 0..2
+    for (let j = 0; j < h; j++) { let ins = 0; const e = Math.min(j, h - 1 - j); if (r >= 2) ins = e === 0 ? 2 : e === 1 ? 1 : 0; else if (r === 1) ins = e === 0 ? 1 : 0; this.rect(x + ins, y + j, w - 2 * ins, 1, c); }
+  }
+  bmp(x, y, rows, c) { rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') this.set(x + i, y + j, c); }); }
+  text(x, y, s, c, b) { for (const ch of s) { const g = glyph(ch); g.rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') { this.set(x + i, y + j, c); if (b) this.set(x + i + 1, y + j, c); } }); x += g.w + 1 + (b ? 1 : 0); } return x; }
+}
+
+/* =========================================================================
+   Icons
+   ========================================================================= */
+const IC = {
+  play:  ['#...','##..','###.','####','###.','##..','#...'],
+  pause: ['##.##','##.##','##.##','##.##','##.##','##.##','##.##'],
+  lock:  ['.###.','#...#','#...#','#####','##.##','##.##','#####'],
+  chev:  ['#..','.#.','..#','.#.','#..'],
+  shuffle: ['.......#.','##...####','..#.#..#.','...#.....','..#.#..#.','##...####','.......#.'],
+  repeat:  ['.....#...','.######..','#....#...','#.......#','...#....#','..######.','...#.....'],
+  repeat1: ['.....#.....','.######....','#....#...#.','#.......###','...#....#.#','..######..#','...#.......'],
+  spkLo: ['..#','.##','###','###','###','.##','..#'],
+  spkHi: ['..#..#.','.##...#','###.#.#','###.#.#','###.#.#','.##...#','..#..#.'],
+};
+function battery(fb, x, y, lvl) {
+  fb.rect(x, y, 12, 1, 3); fb.rect(x, y + 6, 12, 1, 3); fb.rect(x, y, 1, 7, 3); fb.rect(x + 11, y, 1, 7, 3); fb.rect(x + 12, y + 2, 1, 3, 3);
+  fb.rect(x + 2, y + 2, Math.round(8 * lvl), 3, lvl < 0.2 ? 2 : 3);
+}
+function bar(fb, x, y, w, h, f) {
+  fb.rrect(x, y, w, h, 1, h > 2 ? 1 : 0);
+  const fw = Math.round(w * Math.max(0, Math.min(1, f)));
+  if (fw > 0) { fb.push(x, y, fw, h); fb.rrect(x, y, w, h, 3, h > 2 ? 1 : 0); fb.pop(); }
+  return x + fw;
+}
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+/* =========================================================================
+   Example library (placeholder data — the real one comes from Rockbox's database)
+   ========================================================================= */
+const SRC = [
+ ['Air','Moon Safari',['La Femme d\'Argent','Sexy Boy','All I Need','Kelly Watch the Stars','Talisman','Remember']],
+ ['Arcade Fire','Funeral',['Wake Up','Rebellion (Lies)','Crown of Love','Haiti','In the Backseat']],
+ ['Beach House','Teen Dream',['Zebra','Silver Soul','Norway','Walk in the Park','Used to Be','Lover of Mine','Take Care']],
+ ['Bon Iver','For Emma, Forever Ago',['Flume','Lump Sum','Skinny Love','The Wolves (Act I and II)','Blindsided','Creature Fear','For Emma','re: Stacks']],
+ ['Cocteau Twins','Heaven or Las Vegas',['Cherry-Coloured Funk','Pitch the Baby','Iceblink Luck','Fifty-Fifty Clown','Heaven or Las Vegas']],
+ ['Daft Punk','Discovery',['One More Time','Aerodynamic','Digital Love','Harder, Better, Faster, Stronger','Crescendolls','Nightvision','Superheroes','High Life','Something About Us','Voyager','Veridis Quo','Face to Face']],
+ ['Fleetwood Mac','Rumours',['Second Hand News','Dreams','Never Going Back Again','Don\'t Stop','Go Your Own Way','Songbird','The Chain','You Make Loving Fun','Gold Dust Woman']],
+ ['Joni Mitchell','Blue',['All I Want','My Old Man','Little Green','Carey','Blue','California','River','A Case of You']],
+ ['LCD Soundsystem','Sound of Silver',['Get Innocuous!','Time to Get Away','North American Scum','Someone Great','All My Friends','Us v Them','New York, I Love You']],
+ ['Massive Attack','Mezzanine',['Angel','Risingson','Teardrop','Inertia Creeps','Exchange','Dissolved Girl','Man Next Door','Black Milk']],
+ ['Miles Davis','Kind of Blue',['So What','Freddie Freeloader','Blue in Green','All Blues','Flamenco Sketches']],
+ ['The National','Boxer',['Fake Empire','Mistaken for Strangers','Brainy','Squalor Victoria','Green Gloves','Slow Show','Apartment Story']],
+ ['Nina Simone','Pastel Blues',['Be My Husband','Trouble in Mind','Chilly Winds Don\'t Blow','Ain\'t No Use','Sinnerman']],
+ ['Portishead','Dummy',['Mysterons','Sour Times','Strangers','It Could Be Sweet','Wandering Star','Numb','Roads','Pedestal','Biscuit','Glory Box']],
+ ['Radiohead','In Rainbows',['15 Step','Bodysnatchers','Nude','Weird Fishes/Arpeggi','All I Need','Faust Arp','Reckoner','House of Cards','Jigsaw Falling into Place','Videotape']],
+ ['Radiohead','Kid A',['Everything in Its Right Place','Kid A','The National Anthem','How to Disappear Completely','Treefingers','Optimistic','Idioteque','Morning Bell']],
+ ['Radiohead','OK Computer',['Airbag','Paranoid Android','Subterranean Homesick Alien','Exit Music (For a Film)','Let Down','Karma Police','No Surprises','Lucky','The Tourist']],
+ ['Steely Dan','Aja',['Black Cow','Aja','Deacon Blues','Peg','Home at Last','I Got the News','Josie']],
+ ['Talking Heads','Remain in Light',['Born Under Punches','Crosseyed and Painless','The Great Curve','Once in a Lifetime','Houses in Motion','Listening Wind','The Overload']],
+];
+const sortKey = s => s.replace(/^the\s+/i, '').toLowerCase();
+const byKey = f => (a, b) => sortKey(f(a)).localeCompare(sortKey(f(b)));
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+const SONGS = [], ALBUMS = [], AMAP = new Map();
+for (const [artist, album, titles] of SRC) {
+  const al = { title: album, artist, songs: [] };
+  titles.forEach((t, i) => { const s = { title: t, artist, album, track: i + 1, dur: 150 + hash(t + album) % 190 }; SONGS.push(s); al.songs.push(s); });
+  ALBUMS.push(al);
+  if (!AMAP.has(artist)) AMAP.set(artist, { name: artist, albums: [], songs: [] });
+  AMAP.get(artist).albums.push(al); AMAP.get(artist).songs.push(...al.songs);
+}
+const ARTISTS = [...AMAP.values()].sort(byKey(a => a.name));
+ARTISTS.forEach(a => a.albums.sort(byKey(al => al.title)));
+ALBUMS.sort(byKey(a => a.title));
+const SONGS_SORTED = [...SONGS].sort(byKey(s => s.title));
+const findSong = t => SONGS.find(s => s.title === t);
+const PLAYLISTS = [
+  { name: 'Late Night', songs: ['Teardrop','Roads','Blue in Green','Reckoner','Norway','Flamenco Sketches','Slow Show','Lump Sum'].map(findSong) },
+  { name: 'Road Trip', songs: ['Go Your Own Way','Once in a Lifetime','One More Time','Rebellion (Lies)','All My Friends','Peg','Dreams'].map(findSong) },
+  { name: 'Sunday Morning', songs: ['All I Want','La Femme d\'Argent','So What','Carey','Talisman','Nude'].map(findSong) },
+];
+
+/* =========================================================================
+   Screens
+   ========================================================================= */
+const ROW = 18, Y0 = 19, VIS = 6;
+function list(title, items, extra = {}) { return Object.assign({ kind: 'list', title, items, sel: 0, top: 0, barPx: 0, scrollPx: 0, selT: 0 }, extra); }
+const M = {
+  main: () => list('iPod', [
+    { label: 'Music', chev: 1, go: () => M.music() },
+    { label: 'Now Playing', chev: 1, go: () => M.np() },
+    { label: 'Shuffle Songs', act: () => shuffleSongs() },
+    { label: 'Settings', chev: 1, go: () => M.settings() },
+  ], { isMain: true }),
+  music: () => list('Music', [
+    { label: 'Artists', chev: 1, go: () => M.artists() },
+    { label: 'Albums', chev: 1, go: () => M.albums() },
+    { label: 'Songs', chev: 1, go: () => M.songs(SONGS_SORTED, 'Songs') },
+    { label: 'Playlists', chev: 1, go: () => M.playlists() },
+  ]),
+  artists: () => list('Artists', ARTISTS.map(a => ({ label: a.name, chev: 1, go: () => M.artist(a) }))),
+  artist: a => list(a.name, [{ label: 'All Songs', chev: 1, go: () => M.songs([...a.songs].sort(byKey(s => s.title)), a.name) },
+    ...a.albums.map(al => ({ label: al.title, chev: 1, go: () => M.songs(al.songs, al.title) }))]),
+  albums: () => list('Albums', ALBUMS.map(al => ({ label: al.title, chev: 1, go: () => M.songs(al.songs, al.title) }))),
+  songs: (songs, title) => list(title, songs.map((s, i) => ({ label: s.title, act: () => playList(songs, i) }))),
+  playlists: () => list('Playlists', PLAYLISTS.map(p => ({ label: p.name, chev: 1, go: () => M.songs(p.songs, p.name) }))),
+  settings: () => list('Settings', [
+    { label: 'Shuffle', detail: o => o.S.shuffle, act: () => cycle('shuffle', ['Off', 'On']) },
+    { label: 'Repeat', detail: o => o.S.repeat, act: () => cycle('repeat', ['Off', 'One', 'All']) },
+    { label: 'Backlight', detail: o => o.S.backlight, act: () => cycle('backlight', ['5 s', '10 s', '20 s', '30 s', 'Always']) },
+    { label: 'Equalizer', detail: o => o.S.eq, act: () => cycle('eq', ['Off', 'On']) },
+    { label: 'About', chev: 1, go: () => M.about() },
+  ]),
+  about: () => list('About', [
+    { label: 'Songs', detail: String(SONGS.length) },
+    { label: 'Artists', detail: String(ARTISTS.length) },
+    { label: 'Albums', detail: String(ALBUMS.length) },
+    { label: 'Capacity', detail: '119.1 GB' },
+    { label: 'Available', detail: '77.4 GB' },
+    { label: 'Version', detail: '0.1' },
+  ], { static: true }),
+  np: () => ({ kind: 'np', mode: 'normal', modeUntil: 0 }),
+};
+
+/* =========================================================================
+   Drawing
+   ========================================================================= */
+function label(fb, s, x, y, maxW, c, b, mt, o) {
+  const w = measure(s, b);
+  if (w <= maxW) { fb.text(x, y, s, c, b); return; }
+  if (mt == null || !o.motion) { fb.text(x, y, fit(s, maxW, b), c, b); return; }
+  const gap = 28, travel = w + gap, speed = 28, pause = 1.2;
+  const tt = mt % (pause + travel / speed), off = Math.round(Math.max(0, tt - pause) * speed);
+  fb.push(x, y - 1, maxW, 12); fb.text(x - off, y, s, c, b); fb.text(x - off + travel, y, s, c, b); fb.pop();
+}
+function header(fb, title, o) {
+  fb.rect(0, 0, W, 18, 0);
+  const t = fit(title, W - 50, true);
+  fb.text(Math.round((W - measure(t, true)) / 2), 5, t, 3, true);
+  if (o.hold) fb.bmp(7, 6, IC.lock, 3);
+  else if (o.P.queue.length) fb.bmp(8, 6, o.P.playing ? IC.play : IC.pause, 3);
+  battery(fb, W - 21, 6, o.battery);
+  fb.rect(0, 18, W, 1, 1);
+}
+function drawRow(fb, it, y, right, inv, mt, o) {
+  const cL = inv ? 0 : 3, cD = inv ? 0 : 2;
+  let r = right - 8;
+  if (it.chev) { fb.bmp(r - 3, y + 7, IC.chev, cD); r -= 3 + 6; }
+  if (it.detail != null) { const d = typeof it.detail === 'function' ? it.detail(o) : it.detail; const dw = measure(d); fb.text(r - dw, y + 5, d, cD); r -= dw + 10; }
+  label(fb, it.label, 8, y + 5, r - 8, cL, false, mt, o);
+}
+function drawList(fb, s, o) {
+  header(fb, s.title, o);
+  const items = s.items, n = items.length;
+  const footerH = (o.footer && s.isMain && o.P.queue.length) ? 27 : 0;
+  const bottom = H - footerH, vis = Math.floor((bottom - Y0) / ROW);
+  const sb = n > vis, right = W - (sb ? 6 : 0);
+  const off = Math.round(s.scrollPx);
+  const first = Math.max(0, Math.floor(off / ROW)), last = Math.min(n - 1, Math.floor((off + bottom - Y0) / ROW));
+  const mt = o.t == null ? null : o.t - s.selT;
+  fb.push(0, Y0, W, bottom - Y0);
+  const rows = inv => { for (let i = first; i <= last; i++) drawRow(fb, items[i], Y0 + i * ROW - off, right, inv, i === s.sel && !s.static ? mt : null, o); };
+  rows(false);
+  if (!s.static) {
+    const by = Y0 + Math.round(s.barPx) - off;
+    if (o.sel === 'soft') { fb.rrect(3, by + 1, right - 6, ROW - 2, 2, 2); fb.push(3, by + 1, right - 6, ROW - 2); }
+    else { fb.rect(0, by, right, ROW, 3); fb.push(0, by, right, ROW); }
+    rows(true); fb.pop();
+  }
+  fb.pop();
+  if (sb) {
+    const ty0 = Y0 + 3, th0 = bottom - Y0 - 6;
+    fb.rect(W - 3, ty0, 1, th0, 1);
+    const th = Math.max(10, Math.round(th0 * vis / n)), maxOff = (n - vis) * ROW;
+    fb.rrect(W - 4, ty0 + Math.round((th0 - th) * Math.min(1, off / maxOff)), 3, th, 3, 1);
+  }
+  if (footerH) {
+    const P = o.P, song = P.queue[P.idx], fy = H - footerH;
+    fb.rect(0, fy, W, 1, 1);
+    fb.bmp(8, fy + 6, P.playing ? IC.play : IC.pause, 3);
+    label(fb, song.title, 18, fy + 5, W - 26, 3, false, o.t == null ? null : o.t - P.trackT, o);
+    bar(fb, 8, fy + 19, W - 16, 2, P.pos / song.dur);
+  }
+}
+function drawNP(fb, s, o) {
+  header(fb, 'Now Playing', o);
+  const P = o.P;
+  if (!P.queue.length) {
+    centered(fb, 'Nothing playing', 52, 3, true);
+    wrap('Choose something in Music, or pick Shuffle Songs.', 128).forEach((l, i) => centered(fb, l, 68 + i * 13, 2));
+    return;
+  }
+  const song = P.queue[P.idx], L = 8, R = W - 8, cw = R - L, ctr = o.npAlign === 'center';
+  const mt = o.t == null ? null : o.t - P.trackT;
+  const put = (str, y, c, b) => { const w = measure(str, b); if (ctr && w <= cw) fb.text(L + Math.floor((cw - w) / 2), y, str, c, b); else label(fb, str, L, y, cw, c, b, mt, o); };
+  // queue position + mode icons
+  const icons = [];
+  if (P.shuffled || o.S.shuffle === 'On') icons.push(IC.shuffle);
+  if (o.S.repeat !== 'Off') icons.push(o.S.repeat === 'One' ? IC.repeat1 : IC.repeat);
+  let ix = R; for (const ic of icons) { ix -= ic[0].length; fb.bmp(ix, 29, ic, 2); ix -= 5; }
+  const cnt = `${P.idx + 1} of ${P.queue.length}`;
+  if (ctr) put(cnt, 28, 2); else fb.text(L, 28, cnt, 2);
+  put(song.title, 45, 3, true);
+  put(song.artist, 59, 3, false);
+  put(song.album, 73, 2, false);
+  if (s.mode === 'volume') {
+    fb.bmp(L, 94, IC.spkLo, 3); fb.bmp(R - 7, 94, IC.spkHi, 3);
+    bar(fb, L + 8, 96, cw - 19, 4, P.vol / 100);
+  } else {
+    const kx = bar(fb, L, 96, cw, 4, P.pos / song.dur);
+    if (s.mode === 'scrub') { const x = Math.max(L + 1, Math.min(R - 2, kx)); fb.rect(x - 1, 93, 3, 10, 0); fb.rect(x, 94, 1, 8, 3); fb.rect(x - 1, 95, 3, 6, 3); }
+    fb.text(L, 105, fmt(P.pos), 2);
+    const rem = '-' + fmt(song.dur - P.pos); fb.text(R - measure(rem), 105, rem, 2);
+  }
+}
+function centered(fb, s, y, c, b) { const t = fit(s, W - 16, b); fb.text(Math.round((W - measure(t, b)) / 2), y, t, c, b); }
+function splash(fb, text, icon) {
+  const bw = Math.max(measure(text) + 24, 84), bh = 38, x = Math.round((W - bw) / 2), y = Y0 + Math.round((H - Y0 - bh) / 2);
+  fb.rrect(x - 1, y - 1, bw + 2, bh + 2, 0, 2); fb.rrect(x, y, bw, bh, 3, 2);
+  if (icon) fb.bmp(Math.round((W - icon[0].length) / 2), y + 7, icon, 0);
+  fb.text(Math.round((W - measure(text)) / 2), y + 21, text, 0);
+}
+function render(fb, s, o) {
+  fb.reset(0);
+  if (s.kind === 'list') drawList(fb, s, o);
+  else if (s.kind === 'np') drawNP(fb, s, o);
+  else if (s.kind === 'custom') s.draw(fb, o);
+}
+
+/* =========================================================================
+   Display: palette, pixel grid, scaling
+   ========================================================================= */
+const PAL = {
+  lcd:  { lit: ['#dfe3da', '#a5aba0', '#5f655c', '#1b1e1a'], dark: ['#aeb2a6', '#8a8e83', '#53574e', '#1f221d'] },
+  pure: { lit: ['#ffffff', '#aaaaaa', '#555555', '#000000'], dark: ['#b4b4b4', '#828282', '#444444', '#000000'] },
+};
+const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+function present(fb, cv, scale, o, lit = true) {
+  const dpr = Math.max(1, Math.round(window.devicePixelRatio || 1)), S = scale * dpr;
+  const pal = PAL[o.palette][lit ? 'lit' : 'dark'].map(rgb);
+  const gap = pal.map(c => c.map((v, i) => Math.round(v * 0.62 + pal[0][i] * 0.38)));
+  const w = fb.w * S, h = fb.h * S;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = fb.w * scale + 'px'; cv.style.height = fb.h * scale + 'px'; }
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(w, h), d = img.data, grid = o.grid && scale >= 3;
+  const gw = dpr; // grid line thickness in device pixels
+  for (let y = 0; y < fb.h; y++) for (let x = 0; x < fb.w; x++) {
+    const v = fb.p[y * fb.w + x], c = pal[v], g = gap[v];
+    for (let j = 0; j < S; j++) { let k = ((y * S + j) * w + x * S) * 4; for (let i = 0; i < S; i++, k += 4) { const q = grid && (i >= S - gw || j >= S - gw) ? g : c; d[k] = q[0]; d[k + 1] = q[1]; d[k + 2] = q[2]; d[k + 3] = 255; } }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+/* =========================================================================
+   Options (top switches)
+   ========================================================================= */
+const opt = { palette: 'lcd', grid: true, sel: 'invert', npAlign: 'left', footer: false, motion: true };
+document.querySelectorAll('.seg[data-opt]').forEach(seg => {
+  const k = seg.dataset.opt;
+  const sync = () => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(typeof opt[k] === 'boolean' ? +opt[k] : opt[k]) === b.dataset.v));
+  seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; opt[k] = typeof opt[k] === 'boolean' ? b.dataset.v === '1' : b.dataset.v; sync(); drawStatic(); });
+  sync();
+});
+
+/* =========================================================================
+   Gallery (still frames)
+   ========================================================================= */
+const GS = { shuffle: 'Off', repeat: 'All', backlight: '10 s', eq: 'Off' };
+const inRainbows = ALBUMS.find(a => a.title === 'In Rainbows').songs;
+const GP = { queue: inRainbows, idx: 6, pos: 72, playing: true, vol: 62, shuffled: false, trackT: 0 };
+const GP0 = { queue: [], idx: 0, pos: 0, playing: false, vol: 62, shuffled: false, trackT: 0 };
+function at(s, sel, top) { s.sel = sel; if (top == null) top = Math.max(0, Math.min(sel - 2, s.items.length - VIS)); s.top = top; s.barPx = sel * ROW; s.scrollPx = top * ROW; return s; }
+const radiohead = ARTISTS.find(a => a.name === 'Radiohead');
+const STILLS = [
+  ['Main menu', 'The four items you asked for and nothing else. The play state is shown at the top left.', () => at(M.main(), 0)],
+  ['Music', 'One level down. The chevrons mean “opens a list”.', () => at(M.music(), 0)],
+  ['Artists', 'A long list. The scrollbar appears only when needed, and “The” is ignored when sorting, so The National sits under N.', () => at(M.artists(), 12, 9)],
+  ['Artist', 'Albums by one artist, with All Songs first.', () => at(M.artist(radiohead), 1)],
+  ['Album', 'Songs in track order. Long titles end in “…” and the selected row scrolls on the device.', () => at(M.songs(inRainbows, 'In Rainbows'), 6, 4)],
+  ['Now Playing', 'Queue position, then title, artist and album in descending emphasis, then time. The repeat icon appears only when repeat is on.', () => M.np()],
+  ['Now Playing: volume', 'Turning the wheel swaps the progress bar for volume. It switches back after 1.5 s.', () => Object.assign(M.np(), { mode: 'volume' })],
+  ['Now Playing: scrubbing', 'Press Select and the wheel moves through the song. A marker shows the position.', () => Object.assign(M.np(), { mode: 'scrub' })],
+  ['Settings', 'Only the essentials. Pressing Select changes the value in place, with no extra screens.', () => at(M.settings(), 1)],
+  ['About', 'A plain information list. Nothing here is selectable.', () => M.about()],
+  ['Playlists', 'Playlists come from .m3u files on the iPod.', () => at(M.playlists(), 0)],
+  ['Now Playing: nothing queued', 'An empty state that says what to do next, instead of a blank screen.', () => M.np(), GP0],
+  ['Updating library', 'Shown inside Music while Rockbox is still scanning your files, for example after you add music.', () => ({ kind: 'custom', draw: (fb, o) => { header(fb, 'Music', o); centered(fb, 'Updating Library', 48, 3, true); centered(fb, '1,284 songs found', 63, 2); bar(fb, 28, 82, 104, 4, 0.62); } })],
+  ['Hold', 'A short message when you press a button while Hold is on. The lock replaces the play icon.', () => ({ kind: 'custom', draw: (fb, o) => { drawList(fb, at(M.main(), 0), o); splash(fb, 'Hold is on', IC.lock); } }), null, { hold: true }],
+  ['Connected to a computer', 'Replaces Rockbox\'s USB screen.', () => ({ kind: 'custom', draw: (fb, o) => { centered(fb, 'Connected', 50, 3, true); wrap('Eject the iPod on your computer before you unplug it.', 132).forEach((l, i) => centered(fb, l, 66 + i * 13, 2)); } })],
+];
+const gal = document.getElementById('gallery'), stillCanvases = [];
+for (const [title, note, mk, player, extra] of STILLS) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<div class="bezel"><canvas class="screen"></canvas></div><figcaption><b>${title}</b><span>${note}</span></figcaption>`;
+  gal.appendChild(f);
+  stillCanvases.push({ cv: f.querySelector('canvas'), mk, player: player || GP, extra: extra || {} });
+}
+
+/* choices: pairs of variants */
+const CHOICES = [
+  { q: '1 · How the selected row looks', key: 'sel', a: ['invert', 'Inverted bar', 'Strongest contrast on a dim LCD, and readable at a glance in sunlight. This is the classic iPod approach, done cleanly.'],
+    b: ['soft', 'Soft bar', 'A rounded dark-grey pill that looks softer and more “modern”, but white on dark grey loses contrast on the real panel.'], mk: () => at(M.music(), 1) },
+  { q: '2 · Now Playing alignment', key: 'npAlign', a: ['left', 'Left-aligned', 'Lines up with every list, uses the same 8 px edge, and long titles scroll naturally.'],
+    b: ['center', 'Centred', 'More classic and symmetrical. Long titles still scroll from the left, so lines can jump between centred and left.'], mk: () => M.np() },
+  { q: '3 · A “now playing” strip on the main menu', key: 'footer', a: [false, 'Off', 'Exactly the four items you asked for. Now Playing is always one click away.'],
+    b: [true, 'On', 'While music plays, the empty space under the four items shows the song and its progress. It goes away when nothing is playing.'], mk: () => at(M.main(), 0) },
+];
+const choiceEl = document.getElementById('choices'), choiceCanvases = [];
+for (const c of CHOICES) {
+  const wrapEl = document.createElement('div'); wrapEl.className = 'choice';
+  wrapEl.innerHTML = `<h3>${c.q}</h3><div class="pair">${[c.a, c.b].map((v, i) => `<figure><div class="bezel"><canvas class="screen"></canvas></div><figcaption><b>${v[1]}</b><span class="tag ${i ? 'alt' : ''}">${i ? 'alternative' : 'recommended'}</span><span>${v[2]}</span></figcaption></figure>`).join('')}</div>`;
+  choiceEl.appendChild(wrapEl);
+  wrapEl.querySelectorAll('canvas').forEach((cv, i) => choiceCanvases.push({ cv, mk: c.mk, over: { [c.key]: (i ? c.b : c.a)[0] } }));
+}
+
+/* specimen + swatches */
+function drawSpecimen(fb) {
+  fb.reset(0);
+  fb.text(6, 4, 'ABCDEFGHIJKLMNOPQR', 3);
+  fb.text(6, 17, 'STUVWXYZ  0123456789', 3);
+  fb.text(6, 30, 'abcdefghijklmnopqrstu', 3);
+  fb.text(6, 43, 'vwxyz  .,:;!?\'"-+()&/%…', 3);
+  fb.text(6, 58, 'Bold: Reckoner', 3, true);
+  fb.text(6, 71, 'Regular: Radiohead', 3);
+  fb.text(6, 84, 'Dark grey: In Rainbows', 2);
+  fb.text(6, 97, 'Light grey: lines only', 1);
+  let x = 6; for (const k of ['play', 'pause', 'lock', 'chev', 'shuffle', 'repeat', 'repeat1', 'spkLo', 'spkHi']) { fb.bmp(x, 113, IC[k], 3); x += IC[k][0].length + 6; }
+  battery(fb, x, 113, 0.8);
+}
+function drawSwatches() {
+  const names = [['White', 'Background'], ['Light grey', 'Hairlines, bar tracks, scrollbar track'], ['Dark grey', 'Secondary text, values, chevrons, times'], ['Black', 'Primary text, selection bar, progress']];
+  document.getElementById('swatches').innerHTML = PAL[opt.palette].lit.map((c, i) => `<div class="sw"><div style="background:${c}"></div><b>${i} · ${names[i][0]}</b><span>${names[i][1]}<br>${c}</span></div>`).join('');
+}
+
+const sfb = new FB();
+function baseOpts(extra = {}) { return Object.assign({ palette: opt.palette, grid: opt.grid, sel: opt.sel, npAlign: opt.npAlign, footer: opt.footer, motion: opt.motion, hold: false, battery: 0.8, t: null }, extra); }
+function drawStatic() {
+  for (const s of stillCanvases) { render(sfb, s.mk(), baseOpts(Object.assign({ P: s.player, S: GS }, s.extra))); present(sfb, s.cv, 3, opt); }
+  for (const s of choiceCanvases) { render(sfb, s.mk(), baseOpts(Object.assign({ P: GP, S: GS }, s.over))); present(sfb, s.cv, 3, opt); }
+  drawSpecimen(sfb); present(sfb, document.getElementById('specimen'), 3, opt);
+  drawSwatches();
+}
+
+/* =========================================================================
+   Prototype (live)
+   ========================================================================= */
+const now = () => performance.now() / 1000;
+const S = { shuffle: 'Off', repeat: 'Off', backlight: '10 s', eq: 'Off' };
+const P = { queue: inRainbows.slice(), idx: 6, pos: 72, playing: true, vol: 62, shuffled: false, trackT: now() };
+let stack = [M.main()], trans = null, hold = false, splashUntil = 0, lastInput = now();
+const cur = () => stack[stack.length - 1];
+const fbNew = new FB(), fbOut = new FB();
+
+function cycle(k, vals) { S[k] = vals[(vals.indexOf(S[k]) + 1) % vals.length]; }
+function pushScreen(s) { if (opt.motion) trans = { from: fbOut.p.slice(), dir: 1, t0: now() }; stack.push(s); }
+function popScreen() { if (stack.length < 2) return; if (opt.motion) trans = { from: fbOut.p.slice(), dir: -1, t0: now() }; stack.pop(); }
+function startTrack(i) { P.idx = i; P.pos = 0; P.trackT = now(); }
+function playList(songs, i) { P.queue = songs.slice(); P.shuffled = false; startTrack(i); P.playing = true; pushScreen(M.np()); }
+function shuffleSongs() { const q = SONGS.slice(); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } P.queue = q; P.shuffled = true; startTrack(0); P.playing = true; pushScreen(M.np()); }
+function nextTrack(auto) {
+  if (!P.queue.length) return;
+  if (auto && S.repeat === 'One') { startTrack(P.idx); return; }
+  if (P.idx + 1 < P.queue.length) startTrack(P.idx + 1);
+  else if (S.repeat === 'All' || !auto) startTrack(0);
+  else { P.playing = false; P.pos = 0; }
+}
+function prevTrack() { if (!P.queue.length) return; if (P.pos > 3) { P.pos = 0; P.trackT = now(); } else startTrack(Math.max(0, P.idx - 1)); }
+function visRows(s) { return (opt.footer && s.isMain && P.queue.length) ? Math.floor((H - 27 - Y0) / ROW) : VIS; }
+function backlightOn() { const secs = { '5 s': 5, '10 s': 10, '20 s': 20, '30 s': 30 }[S.backlight]; return !secs || now() - lastInput < secs; }
+
+function input(kind, d) {
+  const wasLit = backlightOn(); lastInput = now();
+  if (!wasLit) return;                          // first press only wakes the backlight
+  if (kind === 'hold') { hold = !hold; return; }
+  if (hold) { splashUntil = now() + 1.4; return; }
+  const s = cur();
+  if (kind === 'wheel') {
+    if (s.kind === 'list' && !s.static) {
+      const ns = Math.max(0, Math.min(s.items.length - 1, s.sel + d));
+      if (ns !== s.sel) { s.sel = ns; s.selT = now(); const v = visRows(s); if (s.sel < s.top) s.top = s.sel; if (s.sel >= s.top + v) s.top = s.sel - v + 1; }
+    } else if (s.kind === 'np' && P.queue.length) {
+      if (s.mode === 'scrub') { P.pos = Math.max(0, Math.min(P.queue[P.idx].dur - 1, P.pos + d * 3)); s.modeUntil = now() + 3; }
+      else { P.vol = Math.max(0, Math.min(100, P.vol + d * 3)); s.mode = 'volume'; s.modeUntil = now() + 1.5; }
+    }
+  } else if (kind === 'select') {
+    if (s.kind === 'list' && !s.static) { const it = s.items[s.sel]; if (it.go) pushScreen(it.go()); else if (it.act) it.act(); }
+    else if (s.kind === 'np' && P.queue.length) { s.mode = s.mode === 'scrub' ? 'normal' : 'scrub'; s.modeUntil = now() + 3; }
+  } else if (kind === 'menu') popScreen();
+  else if (kind === 'play') { if (P.queue.length) P.playing = !P.playing; }
+  else if (kind === 'next') nextTrack(false);
+  else if (kind === 'prev') prevTrack();
+}
+
+const pcv = document.getElementById('pcv');
+let lastT = now();
+function frame() {
+  const t = now(), dt = Math.min(0.1, t - lastT); lastT = t;
+  if (P.playing && P.queue.length) { P.pos += dt; if (P.pos >= P.queue[P.idx].dur) nextTrack(true); }
+  const s = cur();
+  if (s.kind === 'list') {
+    const k = opt.motion ? 1 - Math.exp(-dt / 0.035) : 1;
+    for (const [key, tgt] of [['barPx', s.sel * ROW], ['scrollPx', s.top * ROW]]) { s[key] += (tgt - s[key]) * k; if (Math.abs(tgt - s[key]) < 0.5) s[key] = tgt; }
+  }
+  if (s.kind === 'np' && s.mode !== 'normal' && t > s.modeUntil) s.mode = 'normal';
+  const o = baseOpts({ P, S, hold, t });
+  render(fbNew, s, o);
+  if (trans) {
+    const k = (t - trans.t0) / 0.16;
+    if (k >= 1) trans = null;
+    else {
+      const e = 1 - Math.pow(1 - k, 3), off = Math.round(e * W), out = fbOut.p, nw = fbNew.p, fr = trans.from;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (y < Y0) { out[i] = nw[i]; continue; }
+        out[i] = trans.dir > 0 ? (x < W - off ? fr[i + off] : nw[i - (W - off)]) : (x < off ? nw[i + (W - off)] : fr[i - off]);
+      }
+    }
+  }
+  if (!trans) fbOut.p.set(fbNew.p);
+  fbOut.clips = [[0, 0, W, H]];
+  if (t < splashUntil) splash(fbOut, 'Hold is on', IC.lock);
+  present(fbOut, pcv, 3, opt, backlightOn());
+  requestAnimationFrame(frame);
+}
+
+/* input wiring */
+const dev = document.getElementById('device');
+dev.addEventListener('keydown', e => {
+  const k = { ArrowUp: ['wheel', -1], ArrowDown: ['wheel', 1], Enter: ['select'], Escape: ['menu'], Backspace: ['menu'], ' ': ['play'], ArrowLeft: ['prev'], ArrowRight: ['next'], h: ['hold'], H: ['hold'] }[e.key];
+  if (!k) return; e.preventDefault(); input(k[0], k[1]);
+});
+let wheelAcc = 0;
+dev.addEventListener('wheel', e => {
+  e.preventDefault(); dev.focus({ preventScroll: true });
+  wheelAcc += e.deltaY; const step = e.deltaMode === 1 ? 1 : 36;
+  while (Math.abs(wheelAcc) >= step) { const d = Math.sign(wheelAcc); input('wheel', d); wheelAcc -= d * step; }
+}, { passive: false });
+const wheel = document.getElementById('wheel'), wc = document.getElementById('wcenter');
+wc.addEventListener('pointerdown', e => { e.stopPropagation(); dev.focus({ preventScroll: true }); input('select'); });
+let drag = null;
+function angleOf(e) { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+wheel.addEventListener('pointerdown', e => { dev.focus({ preventScroll: true }); wheel.setPointerCapture(e.pointerId); const a = angleOf(e); drag = { a, a0: a, acc: 0, moved: 0, t0: now() }; wheel.style.cursor = 'grabbing'; });
+wheel.addEventListener('pointermove', e => {
+  if (!drag) return; const a = angleOf(e); let d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+  drag.a = a; drag.acc += d; drag.moved += Math.abs(d);
+  while (Math.abs(drag.acc) >= 15) { const s = Math.sign(drag.acc); input('wheel', s); drag.acc -= s * 15; }
+});
+wheel.addEventListener('pointerup', e => {
+  wheel.style.cursor = ''; if (!drag) return;
+  if (drag.moved < 8 && now() - drag.t0 < 0.5) { const a = drag.a0; input(a > -135 && a < -45 ? 'menu' : a >= -45 && a <= 45 ? 'next' : a > 45 && a < 135 ? 'play' : 'prev'); }
+  drag = null;
+});
+
+drawStatic();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
