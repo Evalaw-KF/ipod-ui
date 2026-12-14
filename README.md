@@ -208,7 +208,7 @@ Watch: sdl2-compat's `sdl2-config` doesn't support `--static-libs`. Rockbox's co
 
 - **Lyrics for the whole library (2026-12-14):** `tools/fetch_lyrics.py` looks songs up on LRCLIB (lrclib.net, free, no account) and adds `.lrc` files beside them, add-only. Of 694 songs: 619 timed, 27 plain only (not written), 21 instrumental, 27 not found. Written: 620 on the iPod, 617 on the server (two Doors songs on the server exist as both FLAC and MP3 and share one .lrc). Answers are cached in `reports/lyrics-cache.json` (private, not on GitHub). `ipod_sync.py --apply --lyrics` fetches lyrics for new songs as part of a sync.
 
-- **Auto power-off (2026-12-14, built, not yet on the iPod):** Rockbox's idle power-off (10 min paused/stopped, on battery) never fired because the battery log wrote to the card every minute and Rockbox waits for the card to be idle too. The log now holds readings in memory while idle and writes them when the card is next used or at shutdown. New Settings › Auto Off: Off / 5 / 10 / 15 / 30 / 60 min.
+- **Auto power-off (2026-12-14, on the iPod; power-off itself still to be confirmed):** Rockbox's idle power-off (10 min paused/stopped, on battery) never fired because the battery log wrote to the card every minute and Rockbox waits for the card to be idle too. The log now holds readings in memory while idle and writes them when the card is next used or at shutdown. New Settings › Auto Off: Off / 5 / 10 / 15 / 30 / 60 min.
 
 **What's next:** see [ROADMAP.md](ROADMAP.md) (battery, resume after switching off, Settings additions, Navidrome sync, extras).
 
