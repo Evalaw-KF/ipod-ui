@@ -54,7 +54,7 @@ The hardware: 80 MHz CPU, 32 MB RAM, 160×128 screen with 4 shades of grey, clic
 | ✅ **Lock screen** (your idea) | With the Hold switch on, after 5 s on a menu, switch to a full screen with a large time and date, plus what's playing (title, artist, progress) and the battery. Like a phone lock screen. Switching Hold off returns to where you were. The greyscale screen stays readable in daylight with the backlight off, so it works as a glanceable clock. Needs the clock to be right, so it comes with a "Date & Time" setting | M |
 | ✅ Clock in the header, clock screen, alarm | The 4G keeps time; Rockbox has clock and alarm plugins | S–M |
 | ✅ Extras menu for Rockbox plugins | Expose a short list of plugins (clock, stopwatch, a game or two) | S |
-| ✅ Lyrics | Rockbox's `lrcplayer` shows timed `.lrc` lyrics alongside the song | M |
+| ✅ Lyrics (and 620 .lrc files fetched from LRCLIB) | Rockbox's `lrcplayer` shows timed `.lrc` lyrics alongside the song | M |
 | Large-text option | A bigger font for the lists | M |
 
 ## Not possible on this hardware

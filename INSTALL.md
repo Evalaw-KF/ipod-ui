@@ -215,6 +215,7 @@ One command compares the iPod with the Navidrome share and copies whatever is mi
 - macOS writes a 4 KB `._` file beside every file it saves to the server or iPod. The tool removes the ones it caused on the server; on the iPod they're left, because Rockbox ignores names starting with ".".
 - Each run writes a report folder under `reports/` with what was compared and copied.
 - After you unplug, the iPod shows "Updating Library" briefly while it picks up new songs.
+- Add `--lyrics` to also fetch timed lyrics (from lrclib.net) for new songs on both sides: `tools/.venv/bin/python tools/ipod_sync.py --apply --lyrics --eject`. It only adds `.lrc` files; your song list (artist, title, album, length) is sent to lrclib.net.
 
 ## Updating later
 

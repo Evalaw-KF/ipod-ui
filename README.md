@@ -206,6 +206,8 @@ Watch: sdl2-compat's `sdl2-config` doesn't support `--static-libs`. Rockbox's co
 
 - **Sound settings (2026-12-14, on the iPod):** Settings › Crossfeed (Rockbox's Meier crossfeed, off by default) for headphones; Sound Check's clipping protection and dithering now on by default. The iPod's settings showed EQ off and Sound Check on (Rockbox default, same as under 4.0); 691 of 695 songs carry ReplayGain tags.
 
+- **Lyrics for the whole library (2026-12-14):** `tools/fetch_lyrics.py` looks songs up on LRCLIB (lrclib.net, free, no account) and adds `.lrc` files beside them, add-only. Of 694 songs: 619 timed, 27 plain only (not written), 21 instrumental, 27 not found. Written: 620 on the iPod, 617 on the server (two Doors songs on the server exist as both FLAC and MP3 and share one .lrc). Answers are cached in `reports/lyrics-cache.json` (private, not on GitHub). `ipod_sync.py --apply --lyrics` fetches lyrics for new songs as part of a sync.
+
 **What's next:** see [ROADMAP.md](ROADMAP.md) (battery, resume after switching off, Settings additions, Navidrome sync, extras).
 
 ### Plan

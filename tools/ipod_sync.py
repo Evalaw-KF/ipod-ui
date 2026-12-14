@@ -7,6 +7,7 @@ Usage:
   tools/.venv/bin/python tools/ipod_sync.py --apply --eject # and eject the iPod
 Options: [--ipod "/Volumes/EVAN'S IPOD"] [--server /Volumes/music]
          [--no-to-server] [--no-to-ipod] [--out <reports parent>] [--wait 120]
+         [--lyrics]   # afterwards add missing .lrc lyrics (tools/fetch_lyrics.py)
 
 What it does
   1. waits (default 120 s) for both mounts (iPod is recognised by <ipod>/.rockbox)
@@ -234,6 +235,8 @@ def main():
     ap.add_argument("--apply", action="store_true", help="really copy (default: dry run)")
     ap.add_argument("--no-to-server", action="store_true", help="skip iPod -> server")
     ap.add_argument("--no-to-ipod", action="store_true", help="skip server -> iPod")
+    ap.add_argument("--lyrics", action="store_true",
+                    help="afterwards fetch missing .lrc lyrics for both sides (tools/fetch_lyrics.py, same --apply mode)")
     ap.add_argument("--eject", action="store_true", help="diskutil eject the iPod at the end")
     ap.add_argument("--wait", type=int, default=120, help="seconds to wait for mounts (default 120)")
     ap.add_argument("--out", help="parent folder for the report (default <project>/reports)")
@@ -335,6 +338,14 @@ def main():
     print("\n=== SUMMARY ===\n" + "\n".join(L))
 
     rc = 130 if interrupted else (2 if failed else 0)
+    if args.lyrics:
+        if rc:
+            print("Not fetching lyrics: sync had failures/was interrupted.", file=sys.stderr)
+        else:
+            import fetch_lyrics                       # lazy: it imports this module too
+            print("\n=== LYRICS (%s) ===" % ("APPLY" if apply else "DRY RUN"))
+            rc = fetch_lyrics.run(ipod, server, apply=apply, wait=args.wait, out=args.out)["rc"]
+            cts.APPLY = apply
     if args.eject:
         if rc:
             print("Not ejecting: run had failures/was interrupted.", file=sys.stderr)
