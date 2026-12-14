@@ -204,6 +204,8 @@ Watch: sdl2-compat's `sdl2-config` doesn't support `--static-libs`. Rockbox's co
 
 - **Clock, alarm, album art, lyrics, Extras (2026-12-13, on the iPod):** three Sonnet agents in parallel, reviewed and tested together with the sim script. Settings › Clock puts the time in the header; Settings › Alarm wakes the iPod daily via the RTC alarm and ramps the volume up; Now Playing shows 56×56 album art (embedded JPEG or cover.jpg/folder.jpg) and, with a `.lrc` next to the song, hold Select for lyrics; main menu › Extras has Clock, Stopwatch, Calculator and six games. The stock 4.0 plugins are rejected by this firmware (plugin API 273 vs 287), so 9 rebuilt `.rock` files were copied to `.rockbox/rocks/apps` and `/games` (4.0 originals in `~/ipod-backup/rockbox-4.0/`). Other plugins on the iPod still won't load. Waking from off is untested.
 
+- **Sound settings (2026-12-14, on the iPod):** Settings › Crossfeed (Rockbox's Meier crossfeed, off by default) for headphones; Sound Check's clipping protection and dithering now on by default. The iPod's settings showed EQ off and Sound Check on (Rockbox default, same as under 4.0); 691 of 695 songs carry ReplayGain tags.
+
 **What's next:** see [ROADMAP.md](ROADMAP.md) (battery, resume after switching off, Settings additions, Navidrome sync, extras).
 
 ### Plan
